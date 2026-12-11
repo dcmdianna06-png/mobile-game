@@ -1,0 +1,21 @@
+# Godot 4 ignores and cache
+.godot/
+*.translation
+
+# Mono / C# (in case enabled later)
+.mono/
+data_*/
+
+# Android builds & local keystore secrets
+android/
+*.apk
+*.aab
+*.keystore
+*.jks
+export_presets.cfg
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*~
+*.swp
