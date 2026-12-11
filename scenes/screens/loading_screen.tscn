@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/loading_screen.gd" id="1_loading"]
+
+[node name="LoadingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_loading")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0901961, 0.164706, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 48
+
+[node name="CenterBox" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="SpacerTop" type="Control" parent="MarginContainer/CenterBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Card" type="PanelContainer" parent="MarginContainer/CenterBox"]
+layout_mode = 2
+
+[node name="CardVBox" type="VBoxContainer" parent="MarginContainer/CenterBox/Card"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LoadingLabel" type="Label" parent="MarginContainer/CenterBox/Card/CardVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Cargando..."
+horizontal_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="MarginContainer/CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+max_value = 100.0
+show_percentage = false
+
+[node name="PercentLabel" type="Label" parent="MarginContainer/CenterBox/Card/CardVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+text = "0%"
+horizontal_alignment = 1
+
+[node name="SpacerBottom" type="Control" parent="MarginContainer/CenterBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="TipLabel" type="Label" parent="MarginContainer/CenterBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.580392, 0.639216, 0.721569, 1)
+theme_override_font_sizes/font_size = 18
+text = "Consejo..."
+horizontal_alignment = 1
+autowrap_mode = 2

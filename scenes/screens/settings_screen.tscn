@@ -1,0 +1,198 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/screens/settings_screen.gd" id="1_settings"]
+
+[node name="SettingsScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_settings")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0588235, 0.0901961, 0.164706, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 32
+
+[node name="MainVBox" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="HeaderLabel" type="Label" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="SettingsList" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 18
+
+[node name="AudioPanel" type="PanelContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList"]
+layout_mode = 2
+
+[node name="AudioVBox" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="AudioTitle" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 22
+text = "Audio"
+
+[node name="MasterRow" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MasterLabels" type="HBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MasterRow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MasterRow/MasterLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volumen general"
+
+[node name="MasterValueLabel" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MasterRow/MasterLabels"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "85%"
+
+[node name="MasterSlider" type="HSlider" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MasterRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.85
+
+[node name="MusicRow" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MusicLabels" type="HBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MusicRow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MusicRow/MusicLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Música"
+
+[node name="MusicValueLabel" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MusicRow/MusicLabels"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+
+[node name="MusicSlider" type="HSlider" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/MusicRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SfxRow" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="SfxLabels" type="HBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/SfxRow"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/SfxRow/SfxLabels"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Efectos (SFX)"
+
+[node name="SfxValueLabel" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/SfxRow/SfxLabels"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "90%"
+
+[node name="SfxSlider" type="HSlider" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox/SfxRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+max_value = 1.0
+step = 0.05
+value = 0.9
+
+[node name="MuteToggle" type="CheckButton" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/AudioPanel/AudioVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Silenciar audio"
+
+[node name="GameplayPanel" type="PanelContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList"]
+layout_mode = 2
+
+[node name="GameplayVBox" type="VBoxContainer" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/GameplayPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="GameplayTitle" type="Label" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/GameplayPanel/GameplayVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.219608, 0.741176, 0.972549, 1)
+theme_override_font_sizes/font_size = 22
+text = "Juego y Pantalla"
+
+[node name="VibrationToggle" type="CheckButton" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/GameplayPanel/GameplayVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+button_pressed = true
+text = "Vibración (háptica)"
+
+[node name="FpsToggle" type="CheckButton" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/GameplayPanel/GameplayVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+button_pressed = true
+text = "Mostrar HUD de FPS"
+
+[node name="FullscreenToggle" type="CheckButton" parent="SafeMargin/MainVBox/ScrollContainer/SettingsList/GameplayPanel/GameplayVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+text = "Pantalla completa"
+
+[node name="FooterButtons" type="HBoxContainer" parent="SafeMargin/MainVBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="ResetButton" type="Button" parent="SafeMargin/MainVBox/FooterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Restablecer"
+
+[node name="BackButton" type="Button" parent="SafeMargin/MainVBox/FooterButtons"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Volver"
